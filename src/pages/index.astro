@@ -1,0 +1,363 @@
+---
+// 1. Astro Frontmatter
+import CrossGuide from '../assets/indicator.svg'; 
+const TEXT_INTENTION = 'I believe design shapes behavior \nso I practice it with intention.'; 
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Manifesto - Intentional Design</title>
+</head>
+<body>
+    <div id="intro-overlay">
+        <p id="prompt-initial">Follow the direction.</p>
+    </div>
+
+    <div id="main-content" style="opacity: 0; transition: opacity 0.5s;">
+        <div id="quote-container">
+            <span id="quote-mark-start" class="clickable-element">“</span>
+            <p id="quote-intention" class="typing-target"></p>
+        </div>
+
+        <div id="block-clarity-parent" class="hidden">
+            <div id="block-clarity-clean" class="clarity-content">
+                <p><b>Clarity</b></p>
+                <p>over</p>
+                <p>complexity</p>
+            </div>
+            <canvas id="scrub-canvas"></canvas>
+        </div>
+
+        <div id="block-purpose-parent" class="hidden">
+            <div id="block-purpose-clean" class="clarity-content">
+                <p><b>Purpose</b></p>
+                <p>over</p>
+                <p>decoration</p>
+            </div>
+            <canvas id="scrub-canvas-2"></canvas>
+        </div>
+
+        <div id="block-impact" class="hidden">
+            <div id="impact-letters">
+                <div id="impact-i" class="impact-char">I</div>
+                <div id="impact-m" class="impact-char">M</div>
+                <div id="impact-p" class="impact-char">P</div>
+                <div id="impact-a" class="impact-char">A</div>
+                <div id="impact-c" class="impact-char">C</div>
+                <div id="impact-t" class="impact-char">T</div>
+            </div>
+            <div id="over-noise-text">
+                <span id="over-word" class="noise-word">over</span>
+                <span id="noise-word" class="noise-word">noise</span>
+            </div>
+        </div>
+
+        <div id="guide-area">
+            <CrossGuide id="cross-guide" client:load />
+        </div>
+    </div>
+</body>
+</html>
+
+<style>
+/* Base Styles (유지) */
+body { background-color: white; font-family: Arial, sans-serif; margin: 0; overflow-x: hidden; min-height: 100vh; font-weight: 500; }
+.hidden { display: none; }
+#intro-overlay { position: fixed; inset:0; display:flex; justify-content:center; align-items:center; background-color:white; z-index:100; }
+#prompt-initial { font-size:1.5em; font-weight:900; color:#333; animation:fadeOut 2s 1s forwards; }
+@keyframes fadeOut { to { opacity:0; } }
+#main-content { position: relative; min-height: 102vh; }
+#guide-area { position: fixed; bottom: 40px; right: 40px; z-index:50; }
+#cross-guide { width:120px; height:120px; } 
+
+/* Quote/Typing/Clarity (유지) */
+#quote-container { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:flex; gap:20px; }
+#quote-mark-start { font-size:10em; font-weight:900; color:black; cursor:pointer; transition:color 0.3s; margin-top:-10px; }
+#quote-mark-start.hover-enabled:hover { color:#ff0000; }
+.blink-active { animation: blink-quote 0.5s infinite; }
+@keyframes blink-quote { 0%,49% { color:black; } 50%,100% { color:#ff0000; } }
+#quote-mark-start.clicked { animation:none !important; color:black !important; cursor:default !important; }
+#quote-intention { font-size:1.5em; white-space:pre-wrap; width:400px; line-height:1.4; color:black; min-height:2em; }
+.typing-cursor { display:inline-block; width:0.15em; height:1.2em; background-color:#FF00FF; animation:blink-cursor .75s step-end infinite; vertical-align:text-bottom; margin: 0 -0.15em 0 0; }
+@keyframes blink-cursor { 0%,50% { background-color:#FF00FF; } 51%,100% { background-color:transparent; } }
+
+/* Clarity & Purpose */
+#block-clarity-parent, #block-purpose-parent { position:absolute; overflow:visible; }
+#block-clarity-parent { top:5%; left:5%; width:150px; height:80px; }
+#block-purpose-parent { top:18%; left:5%; width:150px; height:80px; display:none; } 
+.clarity-content { font-family:Arial,sans-serif; font-weight:500; font-size:1.5em; transform:skewX(-5deg); position:absolute; top:0; left:10px; z-index:1; }
+.clarity-content p { margin:0; line-height:1.1; }
+#scrub-canvas, #scrub-canvas-2 { position:absolute; inset:0; width:100%; height:100%; touch-action:none; z-index:5; }
+.drag-prompt-active { cursor: grab; animation: pulse 1s infinite; }
+@keyframes pulse { 0% { transform:scale(1); } 50% { transform:scale(1.01); } 100% { transform:scale(1); } }
+
+/* --- IMPACT SECTION (FIXED LAYOUT & REVEAL) --- */
+#block-impact {
+    position: absolute;
+    top: 50%; 
+    left: 10%; /* 화면 중앙에서 왼쪽으로 배치 */
+    transform: translateY(-50%); 
+    z-index: 10;
+    width: 300px; /* 글자를 담을 충분한 너비 */
+    height: 350px; /* 글자를 담을 충분한 높이 */
+    opacity: 0; 
+    transition: opacity 0.5s;
+}
+#impact-letters {
+    position: relative; 
+    width: 100%;
+    height: 100%;
+    font-weight: 900;
+}
+.impact-char {
+    position: absolute; 
+    opacity: 0; /* 초기 숨김 */
+    transition: opacity 0.3s ease-out; /* 바운스 없이 투명도만 애니메이션 */
+    transform-origin: center center;
+    /* ⭐ JS가 이 opacity를 0 -> 1로 순차적으로 변경합니다. */
+}
+/* ⭐ 글자별 위치, 크기, 회전 (이미지 기반 수동 조정) */
+#impact-i { top: 200px; left: 0px; transform: rotate(105deg); font-size: 5.5em; } 
+#impact-m { top: 150px; left: 10px; transform: rotate(90deg); font-size: 5em; } 
+#impact-p { top: 90px; left: 30px; transform: rotate(70deg); font-size: 4.5em; } 
+#impact-a { top: 40px; left: 70px; transform: rotate(45deg); font-size: 4em; } 
+#impact-c { top: 10px; left: 120px; transform: rotate(20deg); font-size: 3.5em; } 
+#impact-t { top: 0px; left: 170px; transform: rotate(5deg); font-size: 3em; }
+
+#over-noise-text {
+    position: absolute;
+    top: 200px; 
+    left: 200px;
+}
+.noise-word {
+    font-size: 1.2em;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.5s;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+/* --- SCROLL PROMPT ANIMATION (No change) --- */
+@keyframes path-slide-vertical { 0% { transform: translateY(100%); } 100% { transform: translateY(-100%); } }
+.scroll-prompt-vertical { color: black; }
+.scroll-prompt-vertical .vertical-path {
+    animation: path-slide-vertical 1.5s infinite linear;
+    fill: #FF00FF; 
+    opacity: 0.8;
+}
+.scroll-prompt-vertical .horizontal-path { fill: black; opacity: 1; }
+</style>
+
+<script define:vars={{ textToType: TEXT_INTENTION }} client:load>
+const TEXT_INTENTION_JS = textToType;
+
+(function(){
+    const introOverlay = document.getElementById('intro-overlay');
+    const mainContent = document.getElementById('main-content');
+    const quoteMark = document.getElementById('quote-mark-start');
+    const quoteIntention = document.getElementById('quote-intention');
+
+    const clarityParent = document.getElementById('block-clarity-parent');
+    const scrubCanvas = document.getElementById('scrub-canvas');
+    const ctx = scrubCanvas.getContext('2d');
+
+    const purposeParent = document.getElementById('block-purpose-parent');
+    const scrubCanvas2 = document.getElementById('scrub-canvas-2');
+    const ctx2 = scrubCanvas2.getContext('2d');
+
+    const impactBlock = document.getElementById('block-impact');
+    // ⭐ 글자 배열을 ID로 직접 가져옵니다.
+    const impactChars = [
+        document.getElementById('impact-i'),
+        document.getElementById('impact-m'),
+        document.getElementById('impact-p'),
+        document.getElementById('impact-a'),
+        document.getElementById('impact-c'),
+        document.getElementById('impact-t'),
+    ];
+    const overWord = document.getElementById('over-word');
+    const noiseWord = document.getElementById('noise-word');
+    const crossGuide = document.getElementById('cross-guide');
+
+
+    /* STATE */
+    let isIntroDone = false;
+    let isTypingDone = false;
+    let firstClickUsed = false;
+    let readyForClarity = false;
+    let isDragging1 = false;
+    let isDragging2 = false;
+    let isSecondStageReady = false; 
+    let isScrollPromptActive = false;
+    const brushSize = 40;
+
+    /* INTRO */
+    setTimeout(() => {
+        introOverlay.style.display = 'none';
+        mainContent.style.opacity = '1';
+        isIntroDone = true;
+        
+        impactBlock.classList.add('hidden');
+        purposeParent.classList.add('hidden');
+        
+        quoteMark.classList.add("blink-active","hover-enabled");
+    }, 3500);
+
+    /* CLICK LOGIC (No change) */
+    quoteMark.addEventListener('click', () => {
+        if (!isIntroDone) return;
+        if (!firstClickUsed) {
+            firstClickUsed = true;
+            quoteMark.classList.remove("blink-active","hover-enabled");
+            quoteMark.style.pointerEvents = "none";
+            typeWriter(quoteIntention, TEXT_INTENTION_JS, () => {
+                isTypingDone = true;
+                quoteMark.classList.add("blink-active","hover-enabled");
+                quoteMark.style.pointerEvents = "auto";
+                readyForClarity = true;
+            });
+            return;
+        }
+        if (isTypingDone && readyForClarity) {
+            readyForClarity = false;
+            quoteMark.classList.remove("blink-active","hover-enabled");
+            quoteMark.classList.add("clicked");
+            clarityParent.classList.remove('hidden');
+            initCanvas(ctx, clarityParent, scrubCanvas);
+            scrubCanvas.classList.add('drag-prompt-active');
+        }
+    });
+
+    /* TYPEWRITER (No change) */
+    function typeWriter(element,text,callback){
+        element.innerHTML='';
+        let i=0;
+        const speed = 50;
+        function type() {
+            if (i < text.length) {
+                const char = text[i];
+                let content = element.innerHTML;
+                if (content.endsWith('</span>')) { content = content.substring(0, content.lastIndexOf('<span class="typing-cursor">')); }
+                element.innerHTML = content + (char === '\n' ? '<br>' : char) + '<span class="typing-cursor"></span>';
+                i++;
+                setTimeout(type, speed);
+            } else {
+                let content = element.innerHTML;
+                if (content.endsWith('</span>')) { content = content.substring(0, content.lastIndexOf('<span class="typing-cursor">')); element.innerHTML = content; }
+                if (callback) callback();
+            }
+        }
+        type();
+    }
+
+    /* CANVAS CORE (No change) */
+    function initCanvas(ctx,parent,canvas){
+        const rect=parent.getBoundingClientRect();
+        canvas.width=rect.width;
+        canvas.height=rect.height;
+        ctx.fillStyle='black';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.globalCompositeOperation='destination-out';
+    }
+    function drawScrub(ctx,e,canvas){
+        const clientX=e.clientX || (e.touches && e.touches[0].clientX);
+        const clientY=e.clientY || (e.touches && e.touches[0].clientY);
+        if(!clientX||!clientY) return;
+        const rect=canvas.getBoundingClientRect();
+        const x=clientX-rect.left;
+        const y=clientY-rect.top;
+        ctx.beginPath();
+        ctx.arc(x,y,brushSize/2,0,2*Math.PI);
+        ctx.fill();
+    }
+    function checkIfCleared(ctx, canvas, callback) {
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentCount = 0;
+        const totalPixels = pixels.length / 4;
+        for (let i = 3; i < pixels.length; i += 4) { if (pixels[i] === 0) transparentCount++; }
+        if (transparentCount / totalPixels >= 0.9) { callback(); }
+    }
+
+    /* Drag Logic (No change) */
+    function startDrag1(e){if(!isTypingDone || readyForClarity) return; isDragging1=true; e.preventDefault(); drawScrub(ctx,e,scrubCanvas);}
+    function moveDrag1(e){if(!isDragging1) return; e.preventDefault(); drawScrub(ctx,e,scrubCanvas);}
+    function stopDrag1(){ if(isDragging1){isDragging1=false; checkIfCleared(ctx,scrubCanvas,()=>{ if(!isSecondStageReady){isSecondStageReady=true; initCanvas2();} });}}
+
+    function initCanvas2(){
+        purposeParent.style.display = 'block'; 
+        initCanvas(ctx2,purposeParent,scrubCanvas2);
+        scrubCanvas2.classList.add('drag-prompt-active');
+    }
+    function startDrag2(e){if(!isSecondStageReady) return; isDragging2=true; e.preventDefault(); drawScrub(ctx2,e,scrubCanvas2);}
+    function moveDrag2(e){if(!isDragging2) return; e.preventDefault(); drawScrub(ctx2,e,scrubCanvas2);}
+    function stopDrag2(){ if(isDragging2){isDragging2=false; checkIfCleared(ctx2,scrubCanvas2,()=>{
+        document.getElementById('block-purpose-parent');
+        document.getElementById('block-purpose-clean').style.opacity='1';
+        scrubCanvas2.style.display='none';
+        activateScrollPrompt();
+    });}}
+
+
+    /* --- SCROLL & IMPACT LOGIC --- */
+    function activateScrollPrompt() {
+        isScrollPromptActive = true;
+        const crossGuide = document.getElementById('cross-guide');
+        crossGuide.classList.add('scroll-prompt-active');
+
+        impactBlock.classList.remove('hidden');
+        impactBlock.style.opacity = 1;
+        
+        window.addEventListener('scroll', handleScrollForImpact);
+    }
+
+    // ⭐ IMPACT 순차적 등장 로직 (바운스 제거, 정적 배치)
+    function revealImpactLetters(index) {
+        if (index >= impactChars.length) {
+            setTimeout(revealOverNoise, 300);
+            return;
+        }
+
+        const char = impactChars[index];
+        
+        // ⭐ 바운스/회전 애니메이션 없이, 제자리에 opacity 0 -> 1로 등장
+        char.style.opacity = 1; 
+        char.style.transform = `
+            ${char.style.transform} scale(1)
+        `; // CSS에 이미 정의된 회전과 위치를 유지
+
+        setTimeout(() => {
+            revealImpactLetters(index + 1);
+        }, 150);
+    }
+    
+    function revealOverNoise() {
+        overWord.style.opacity = 1;
+        noiseWord.style.opacity = 1;
+    }
+
+    function handleScrollForImpact() {
+        if (isScrollPromptActive && window.scrollY > 0) { 
+            isScrollPromptActive = false;
+            window.removeEventListener('scroll', handleScrollForImpact);
+
+            const crossGuide = document.getElementById('cross-guide');
+            const verticalPath = crossGuide.querySelector('.vertical-path');
+            if(verticalPath){ verticalPath.style.animation = 'none'; }
+            
+            revealImpactLetters(0);
+        }
+    }
+
+
+    /* Event Listeners Registration (No change) */
+    scrubCanvas.addEventListener('mousedown',startDrag1);
+    scrubCanvas.addEventListener('mousemove',moveDrag1);
+    scrubCanvas2.addEventListener('mousedown',startDrag2);
+    scrubCanvas2.addEventListener('mousemove',moveDrag2);
+    document.addEventListener('mouseup',()=>{ stopDrag1(); stopDrag2(); });
+
+})();
+</script>
