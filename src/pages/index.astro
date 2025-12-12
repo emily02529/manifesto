@@ -144,7 +144,25 @@ const TEXT_INTENTION = 'I believe design shapes behavior \nso I practice it with
         </div>
 
         <div id="guide-area">
-            <CrossGuide id="cross-guide" client:load />
+            <svg id="indicator-wrapper" width="120" height="120" viewBox="0 0 112 112" style="width:120px; height:120px;">
+                <defs>
+                    <linearGradient id="verticalRedGradient" x1="0%" y1="-100%" x2="0%" y2="200%">
+                        <stop offset="0%" stop-color="black" stop-opacity="1"/>
+                        <stop offset="40%" stop-color="#ff0000" stop-opacity="1"/>
+                        <stop offset="60%" stop-color="black" stop-opacity="1"/>
+                        <animate id="gradientY1Anim" attributeName="y1" values="-100%;100%" dur="0.8s" repeatCount="indefinite" begin="indefinite"/>
+                        <animate id="gradientY2Anim" attributeName="y2" values="200%;400%" dur="0.8s" repeatCount="indefinite" begin="indefinite"/>
+                    </linearGradient>
+                    <linearGradient id="horizontalRedGradient" x1="-100%" y1="0%" x2="200%" y2="0%">
+                        <stop offset="0%" stop-color="black" stop-opacity="1"/>
+                        <stop offset="40%" stop-color="#ff0000" stop-opacity="1"/>
+                        <stop offset="60%" stop-color="black" stop-opacity="1"/>
+                        <animate id="gradientX1Anim" attributeName="x1" values="-100%;100%" dur="0.8s" repeatCount="indefinite" begin="indefinite"/>
+                        <animate id="gradientX2Anim" attributeName="x2" values="200%;400%" dur="0.8s" repeatCount="indefinite" begin="indefinite"/>
+                    </linearGradient>
+                </defs>
+                <CrossGuide id="cross-guide" client:load />
+            </svg>
         </div>
 
         <a href="/shortcut" id="shortcut-link" class="hidden-shortcut">> Shortcut</a>
@@ -176,7 +194,7 @@ body { background-color: white; font-family: Arial, sans-serif; margin: 0; overf
 @keyframes blink-cursor { 0%,50% { background-color:#000000; } 51%,100% { background-color:white; } }
 
 /* Observe Text */
-#observe-container { position:absolute; top:calc(60% + 30px); left:40%; transform:translateX(-50%); width:180px; text-align:left; cursor: url('/cursor.png') 16 16, pointer; }
+#observe-container { position:absolute; top:calc(60% + 30px); left:40%; transform:translateX(-50%); width:180px; text-align:left; cursor: url('/clickcursor.png') 16 16, pointer; }
 #observe-text { font-size:1em;; color:#333; margin:0; margin-bottom:6px; }
 #design-text { font-size:1em; color:#333; margin:0; }
 .observe-word { display:inline; margin-right:4px; }
@@ -253,6 +271,26 @@ body { background-color: white; font-family: Arial, sans-serif; margin: 0; overf
 .scroll-prompt-vertical { color: black; }
 .scroll-prompt-vertical .vertical-path { animation: path-slide-vertical 1.5s infinite linear; fill: #FF00FF; opacity: 0.8; }
 .scroll-prompt-vertical .horizontal-path { fill: black; opacity: 1; }
+
+/* 세로선 위에서 아래로 빨간색 reveal 애니메이션 */
+@keyframes vertical-red-reveal {
+  0% { stroke-dashoffset: var(--vertical-path-length, 112); }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Gradient sweep 애니메이션 */
+@keyframes gradient-sweep {
+  0% { y1: -100%; y2: 0%; }
+  100% { y1: 100%; y2: 200%; }
+}
+
+#indicator-wrapper.glowing #verticalRedGradient {
+  animation: gradient-sweep 0.5s infinite;
+}
+
+/* Feedback flicker cue */
+@keyframes feedback-flicker { 0%,49% { background-color:black; } 50%,100% { background-color:#ff0000; }}
+.flicker-red { animation: feedback-flicker 0.5s infinite; }
 
 /* Feedback & Curiosity Section */
 #feedback-section { width: 250px; }
@@ -435,6 +473,16 @@ const TEXT_INTENTION_JS = textToType;
         isScrollPromptActive = true;
         const crossGuide = document.getElementById('cross-guide');
         crossGuide.classList.add('scroll-prompt-active');
+        
+        // 세로선 빨간색 gradient 애니메이션 시작
+        const verticalPath = document.querySelector('.vertical-path');
+        const gradientY1Anim = document.getElementById('gradientY1Anim');
+        const gradientY2Anim = document.getElementById('gradientY2Anim');
+        if (verticalPath && gradientY1Anim && gradientY2Anim) {
+            verticalPath.style.fill = 'url(#verticalRedGradient)';
+            gradientY1Anim.beginElement();
+            gradientY2Anim.beginElement();
+        }
 
         impactBlock.classList.remove('hidden');
         impactBlock.style.opacity = 1;
@@ -452,6 +500,18 @@ const TEXT_INTENTION_JS = textToType;
             setTimeout(() => {
                 observeContainer.classList.remove('hidden');
                 observeActive = true;
+                // 커서 전환: observe 단계 시작 시 전역 커서를 클릭 커서로
+                document.body.style.cursor = "url('/clickcursor.png') 16 16, pointer";
+                
+                // Impact over noise 완료 - 세로선 애니메이션 멈추고 검정색으로 복귀
+                const verticalPath = document.querySelector('.vertical-path');
+                const gradientY1Anim = document.getElementById('gradientY1Anim');
+                const gradientY2Anim = document.getElementById('gradientY2Anim');
+                if (verticalPath && gradientY1Anim && gradientY2Anim) {
+                    gradientY1Anim.endElement();
+                    gradientY2Anim.endElement();
+                    verticalPath.style.fill = 'currentColor';
+                }
             }, 300);
         }, 150); 
     }
@@ -494,9 +554,14 @@ const TEXT_INTENTION_JS = textToType;
         
         if (observeWordIndex >= observeWords.length) {
             observeActive = false;
+            // observe 단계 완료 시 커서를 기본으로 복귀
+            document.body.style.cursor = 'auto';
             // Show feedback & curiosity sections
-            document.getElementById('feedback-container').style.display = 'block';
+            const feedbackContainer = document.getElementById('feedback-container');
+            feedbackContainer.style.display = 'block';
             document.getElementById('curiosity-container').style.display = 'block';
+            // 클릭 유도: 피드백 바 깜빡임 시작
+            feedbackBar.classList.add('flicker-red');
         }
     });
 
@@ -509,6 +574,8 @@ const TEXT_INTENTION_JS = textToType;
         if (!feedbackRevealed) {
             feedbackBar.style.transform = 'translateY(250%)';
             feedbackRevealed = true;
+            feedbackBar.classList.remove('flicker-red');
+            feedbackBar.style.backgroundColor = 'black';
         }
     });
 
@@ -678,6 +745,16 @@ const TEXT_INTENTION_JS = textToType;
         integrityMoveAccum = 0;
         integrityTarget.style.letterSpacing = `${integrityKerningMin}em`;
         
+        // 가로선 gradient 애니메이션 시작
+        const horizontalPath = document.querySelector('.horizontal-path');
+        const gradientX1Anim = document.getElementById('gradientX1Anim');
+        const gradientX2Anim = document.getElementById('gradientX2Anim');
+        if (horizontalPath && gradientX1Anim && gradientX2Anim) {
+            horizontalPath.style.fill = 'url(#horizontalRedGradient)';
+            gradientX1Anim.beginElement();
+            gradientX2Anim.beginElement();
+        }
+        
         // Add mouse/touch listeners
         document.addEventListener('mousemove', handleIntegrityMove);
         document.addEventListener('touchmove', handleIntegrityTouchMove, { passive: false });
@@ -746,6 +823,17 @@ const TEXT_INTENTION_JS = textToType;
             // Show closing quote mark
             quoteMarkEnd.style.opacity = '1';
             integrityActive = false;
+            
+            // 가로선 gradient 애니메이션 멈추기
+            const horizontalPath = document.querySelector('.horizontal-path');
+            const gradientX1Anim = document.getElementById('gradientX1Anim');
+            const gradientX2Anim = document.getElementById('gradientX2Anim');
+            if (horizontalPath && gradientX1Anim && gradientX2Anim) {
+                gradientX1Anim.endElement();
+                gradientX2Anim.endElement();
+                horizontalPath.style.fill = 'currentColor';
+            }
+            
             document.removeEventListener('mousemove', handleIntegrityMove);
             document.removeEventListener('touchmove', handleIntegrityTouchMove);
         }
