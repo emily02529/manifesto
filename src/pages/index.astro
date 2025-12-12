@@ -1,5 +1,4 @@
 ---
-// 1. Astro Frontmatter
 import CrossGuide from '../assets/indicator.svg'; 
 const TEXT_INTENTION = 'I believe design shapes behavior \nso I practice it with intention.'; 
 ---
@@ -8,23 +7,88 @@ const TEXT_INTENTION = 'I believe design shapes behavior \nso I practice it with
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Design Manifesto </title>
+    <title>Design Manifesto</title>
 </head>
 <body>
-    <!-- Intro Overlay -->
     <div id="intro-overlay">
-        <p id="prompt-initial">Follow the direction.</p>
+        <p id="prompt-initial">Design Manifesto</p>
     </div>
 
-    <!-- Main Content -->
     <div id="main-content" style="opacity: 0; transition: opacity 0.5s;">
-        <!-- Quote -->
         <div id="quote-container">
             <span id="quote-mark-start" class="clickable-element">“</span>
             <p id="quote-intention" class="typing-target"></p>
         </div>
 
-        <!-- Clarity -->
+        <div id="observe-container" class="hidden">
+            <p id="observe-text">
+                <span class="observe-word hidden">I</span>
+                <span class="observe-word hidden">observe,</span>
+                <span class="observe-word hidden">listen,</span>
+                <span class="observe-word hidden">and</span>
+                <span class="observe-word hidden">question</span>
+                <span class="observe-word hidden">until</span>
+                <span class="observe-word hidden">the</span>
+                <span class="observe-word hidden">real</span>
+                <span class="observe-word hidden">problem</span>
+                <span class="observe-word hidden">reveals</span>
+                <span class="observe-word hidden">itself.</span>
+            </p>
+            <p id="design-text">
+                <span class="observe-word hidden">I</span>
+                <span class="observe-word hidden">design</span>
+                <span class="observe-word hidden">to</span>
+                <span class="observe-word hidden">empower,</span>
+                <span class="observe-word hidden">not</span>
+                <span class="observe-word hidden">overwhelm</span>
+                <span class="observe-word hidden">—</span>
+                <span class="observe-word hidden">to</span>
+                <span class="observe-word hidden">support</span>
+                <span class="observe-word hidden">choice,</span>
+                <span class="observe-word hidden">not</span>
+                <span class="observe-word hidden">dictate</span>
+                <span class="observe-word hidden">it.</span>
+            </p>
+        </div>
+
+        <div id="feedback-section" style="position:absolute; top:calc(50% + 150px); left:60%; transform:translateX(-50%); text-align:left;">
+            <div id="feedback-container" style="position:relative; margin-bottom:20px; display:none; height:2.5em;">
+                <p id="feedback-text" style="font-size:1.5em; font-weight:500; margin:0; height:1.5em; position:relative; z-index:1;">Feedback is fuel</p>
+                <div id="feedback-bar" class="reveal-bar" style="position:absolute; top:10px; left:0; width:100%; height:0.5em; background-color:black; cursor:pointer; z-index:2; transition:transform 0.3s ease-out;"></div>
+            </div>
+            
+            <div id="curiosity-container" style="position:relative; display:none;">
+                <p id="curiosity-text" style="font-size:1.5em; font-weight:500; margin:0; line-height:2em; position:relative; z-index:1;">
+                    <span style="display:block;">Curiosity is discipline</span>
+                </p>
+                <div style="position:relative; width:100%; height:2em;">
+                    <div class="curiosity-bar" style="position:absolute; top:-40px; height:2em; width:100%; background-color:black; cursor:pointer; transition:transform 0.6s ease-out;"></div>
+                    <div class="curiosity-bar" style="position:absolute; top:-40px; height:1.5em; width:90%; background-color:black; cursor:pointer; transition:transform 0.6s ease-out;"></div>
+                    <div class="curiosity-bar" style="position:absolute; top:-40px; height:1em; width:50%; background-color:black; cursor:pointer; transition:transform 0.6s ease-out;"></div>
+                    <div class="curiosity-bar" style="position:absolute; top:-40px; height:0.7em; width:35%; background-color:black; cursor:pointer; transition:transform 0.6s ease-out;"></div>
+                </div>
+            </div>
+        </div>
+
+        <svg id="animated-path-svg" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; display:none;">
+            <path id="animated-path" d="" stroke="black" stroke-width="2" fill="none"/>
+        </svg>
+        
+        <div id="quote-on-path" style="position:absolute; display:none;">
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">Good</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">design</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">is</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">never</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">an</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">accident;</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">it</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">is</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">a</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">consequence</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">of</span>
+            <span class="path-word" style="position:absolute; opacity:0; font-size:1.2em;">attention.</span>
+        </div>
+
         <div id="block-clarity-parent" class="hidden">
             <div id="block-clarity-clean" class="clarity-content">
                 <p><b>Clarity</b></p>
@@ -34,7 +98,6 @@ const TEXT_INTENTION = 'I believe design shapes behavior \nso I practice it with
             <canvas id="scrub-canvas"></canvas>
         </div>
 
-        <!-- Purpose -->
         <div id="block-purpose-parent" class="hidden">
             <div id="block-purpose-clean" class="clarity-content">
                 <p><b>Purpose</b></p>
@@ -44,7 +107,6 @@ const TEXT_INTENTION = 'I believe design shapes behavior \nso I practice it with
             <canvas id="scrub-canvas-2"></canvas>
         </div>
 
-        <!-- Impact -->
         <div id="block-impact" class="hidden">
             <div id="impact-letters">
                 <div id="impact-i" class="impact-char">I</div>
@@ -60,76 +122,165 @@ const TEXT_INTENTION = 'I believe design shapes behavior \nso I practice it with
             </div>
         </div>
 
-        <!-- Cross Guide -->
+        <!-- I chose integrity section -->
+        <div id="integrity-container" class="hidden" style="position:absolute; top:5%; right:5%; text-align:right; opacity:0; transition:opacity 0.5s;">
+            <p id="integrity-text" style="font-size:1.5em; line-height:1.4; margin:0;">
+                <span class="integrity-word" style="opacity:0;">I</span>
+                <span class="integrity-word" style="opacity:0;">choose</span>
+                <span id="integrity-word-target" style="font-weight:bold; letter-spacing:-0.5em; transition:letter-spacing 1.2s ease-out; opacity:0;">integrity</span>
+                <span class="integrity-word" style="opacity:0;">over</span>
+                <span class="integrity-word" style="opacity:0;">shortcuts,</span>
+                <br>
+                <span class="integrity-word" style="opacity:0;">intention</span>
+                <span class="integrity-word" style="opacity:0;">over</span>
+                <span class="integrity-word" style="opacity:0;">trends,</span>
+                <br>
+                <span class="integrity-word" style="opacity:0;">and</span>
+                <span class="integrity-word" style="opacity:0;">responsibility</span>
+                <span class="integrity-word" style="opacity:0;">over</span>
+                <span class="integrity-word" style="opacity:0;">speed.</span>
+            </p>
+            <span id="quote-mark-end" style="font-size:10em; font-weight:900; opacity:0; display:inline-block; margin-top:10px;">”</span>
+        </div>
+
         <div id="guide-area">
             <CrossGuide id="cross-guide" client:load />
         </div>
 
-        <!-- Shortcut Link -->
         <a href="/shortcut" id="shortcut-link" class="hidden-shortcut">> Shortcut</a>
     </div>
 </body>
 </html>
 
 <style>
+/* Base Styles */
 body { background-color: white; font-family: Arial, sans-serif; margin: 0; overflow-x: hidden; min-height: 100vh; font-weight: 500; }
 .hidden { display: none; }
-
 #intro-overlay { position: fixed; inset:0; display:flex; justify-content:center; align-items:center; background-color:white; z-index:100; }
 #prompt-initial { font-size:1.5em; font-weight:900; color:#333; animation:fadeOut 2s 1s forwards; }
 @keyframes fadeOut { to { opacity:0; } }
+#main-content { position: relative; min-height: 100vh; }
 
-#main-content { position: relative; min-height: 102vh; }
-
+/* Guide & Quote */
 #guide-area { position: fixed; bottom: 40px; right: 40px; z-index:50; }
 #cross-guide { width:120px; height:120px; } 
 
-#quote-container { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:flex; gap:20px; }
+#quote-container { position:absolute; top:60%; left:50%; transform:translate(-50%,-50%); display:flex; gap:20px; }
 #quote-mark-start { font-size:10em; font-weight:900; color:black; cursor:pointer; transition:color 0.3s; margin-top:-10px; }
 #quote-mark-start.hover-enabled:hover { color:#ff0000; }
 .blink-active { animation: blink-quote 0.5s infinite; }
 @keyframes blink-quote { 0%,49% { color:black; } 50%,100% { color:#ff0000; } }
 #quote-mark-start.clicked { animation:none !important; color:black !important; cursor:default !important; }
-
 #quote-intention { font-size:1.5em; white-space:pre-wrap; width:400px; line-height:1.4; color:black; min-height:2em; }
-.typing-cursor { display:inline-block; width:0.15em; height:1.2em; background-color:#FF00FF; animation:blink-cursor .75s step-end infinite; vertical-align:text-bottom; margin: 0 -0.15em 0 0; }
-@keyframes blink-cursor { 0%,50% { background-color:#FF00FF; } 51%,100% { background-color:transparent; } }
+.typing-cursor { display:inline-block; width:0.15em; height:1.2em; background-color:#000000; animation:blink-cursor .75s step-end infinite; vertical-align:text-bottom; margin: 0 -0.15em 0 0; }
+@keyframes blink-cursor { 0%,50% { background-color:#000000; } 51%,100% { background-color:white; } }
 
+/* Observe Text */
+#observe-container { position:absolute; top:calc(60% + 30px); left:40%; transform:translateX(-50%); width:180px; text-align:left; cursor: url('/cursor.png') 16 16, pointer; }
+#observe-text { font-size:1em;; color:#333; margin:0; margin-bottom:6px; }
+#design-text { font-size:1em; color:#333; margin:0; }
+.observe-word { display:inline; margin-right:4px; }
+.observe-word.hidden { display:none; }
+
+/* Clarity & Purpose */
 #block-clarity-parent, #block-purpose-parent { position:absolute; overflow:visible; }
 #block-clarity-parent { top:5%; left:5%; width:150px; height:80px; }
 #block-purpose-parent { top:18%; left:5%; width:150px; height:80px; display:none; } 
 .clarity-content { font-family:Arial,sans-serif; font-weight:500; font-size:1.5em; transform:skewX(-5deg); position:absolute; top:0; left:10px; z-index:1; }
 .clarity-content p { margin:0; line-height:1.1; }
-
 #scrub-canvas, #scrub-canvas-2 { position:absolute; inset:0; width:100%; height:100%; touch-action:none; z-index:5; }
 .drag-prompt-active { cursor: grab; animation: pulse 1s infinite; }
 @keyframes pulse { 0% { transform:scale(1); } 50% { transform:scale(1.01); } 100% { transform:scale(1); } }
 
-#block-impact { position: absolute; top: 50%; left: 10%; transform: translateY(-50%); z-index: 10; width: 300px; height: 350px; opacity: 0; transition: opacity 0.5s; }
-#impact-letters { position: relative; width: 100%; height: 100%; font-weight: 900; }
-.impact-char { position: absolute; opacity: 0; transition: opacity 0.3s ease-out; transform-origin: center center; }
+/* --- IMPACT SECTION --- */
+#block-impact {
+    position: absolute;
+    top: 45%;
+    left: 8%;
+    transform: translateY(-50%); 
+    z-index: 10;
+    width: 400px; 
+    height: 400px; 
+    opacity: 0; 
+    transition: opacity 0.5s;
+}
+#impact-letters {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    font-weight: 900;
+}
+.impact-char {
+    position: absolute; 
+    opacity: 0; 
+    transition: opacity 0s ease-out;
+    transform-origin: center center;
+}
+#impact-i { bottom: -140px; left: 190px; transform: rotate(-140deg); font-size: 9em; } 
+#impact-m { bottom: 30px; left: 90px; transform: rotate(-95deg); font-size: 7em; } 
+#impact-p { bottom: 200px; left: 140px; transform: rotate(-70deg); font-size: 5em; } 
+#impact-a { bottom: 280px; left: 240px; transform: rotate(-20deg); font-size: 4em; } 
+#impact-c { bottom: 300px; left: 360px; transform: rotate(10deg); font-size: 3em; } 
+#impact-t { bottom: 270px; left: 455px; transform: rotate(40deg); font-size: 2em; }
 
-#impact-i { top: 200px; left: 0px; transform: rotate(105deg); font-size: 5.5em; } 
-#impact-m { top: 150px; left: 10px; transform: rotate(90deg); font-size: 5em; } 
-#impact-p { top: 90px; left: 30px; transform: rotate(70deg); font-size: 4.5em; } 
-#impact-a { top: 40px; left: 70px; transform: rotate(45deg); font-size: 4em; } 
-#impact-c { top: 10px; left: 120px; transform: rotate(20deg); font-size: 3.5em; } 
-#impact-t { top: 0px; left: 170px; transform: rotate(5deg); font-size: 3em; }
+#over-noise-text {
+    position: absolute; 
+    bottom: 175px; 
+    left: 530px;
+}
+#over-word {
+    font-size: 1.5em;
+    font-weight: regular;
+    opacity: 0;
+    transition: opacity 0s ease-out; 
+    display: inline-block;
+    position: relative; 
+    margin-right: 2px;
+}
+#noise-word {
+    font-size: 1.8em;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0s ease-out; 
+    display: inline-block;
+    position: relative;
+    top: -5px;
+    left: 20px;
+}
 
-#over-noise-text { position: absolute; top: 200px; left: 200px; }
-.noise-word { font-size: 1.2em; font-weight: bold; opacity: 0; transition: opacity 0.5s; display: inline-block; margin-right: 5px; }
-
+/* --- SCROLL PROMPT ANIMATION --- */
 @keyframes path-slide-vertical { 0% { transform: translateY(100%); } 100% { transform: translateY(-100%); } }
 .scroll-prompt-vertical { color: black; }
 .scroll-prompt-vertical .vertical-path { animation: path-slide-vertical 1.5s infinite linear; fill: #FF00FF; opacity: 0.8; }
 .scroll-prompt-vertical .horizontal-path { fill: black; opacity: 1; }
+
+/* Feedback & Curiosity Section */
+#feedback-section { width: 250px; }
+#feedback-bar {
+    position: absolute;
+    top: 2em;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.curiosity-bar {
+    position: absolute;
+    top: -2em;
+    left: 0; 
+    z-index: 2;
+
+}
+.curiosity-bar:nth-child(1) { top: 0; left:0; z-index: 5; }
+.curiosity-bar:nth-child(2) { top: 0; left:0; z-index: 4; }
+.curiosity-bar:nth-child(3) { top: 0; left:0; z-index: 3; }
+.curiosity-bar:nth-child(4) { top: 0; left:0; z-index: 2; }
 
 #shortcut-link { position: fixed; bottom: 40px; left: 40px; z-index: 50; font-size: 1.2em; font-weight: bold; color: #333; text-decoration: none; transition: color 0.3s; }
 #shortcut-link:hover { color: #ff0000; }
 .hidden-shortcut { opacity: 0; pointer-events: none; }
 </style>
 
-<script define:vars={{ textToType: TEXT_INTENTION }} client:load>
+<script define:vars={{ textToType: TEXT_INTENTION }}>
 const TEXT_INTENTION_JS = textToType;
 
 (function(){
@@ -156,69 +307,97 @@ const TEXT_INTENTION_JS = textToType;
     const noiseWord = document.getElementById('noise-word');
     const crossGuide = document.getElementById('cross-guide');
     const shortcutLink = document.getElementById('shortcut-link');
+    const observeContainer = document.getElementById('observe-container');
+    const observeWords = document.querySelectorAll('.observe-word');
+    
+    // Integrity section elements
+    const integrityContainer = document.getElementById('integrity-container');
+    const integrityWords = document.querySelectorAll('.integrity-word');
+    const integrityTarget = document.getElementById('integrity-word-target');
+    const quoteMarkEnd = document.getElementById('quote-mark-end');
 
+
+    /* STATE */
     let isIntroDone = false, isTypingDone = false, firstClickUsed = false, readyForClarity = false;
     let isDragging1 = false, isDragging2 = false, isSecondStageReady = false, isScrollPromptActive = false;
+    let revealedImpactCount = 0; 
+    let lastScrollY = 0; 
+    let canRevealNext = true; 
     const brushSize = 40;
+    const COOLDOWN_DELAY = 400;
+    let observeWordIndex = 0;
+    let observeActive = false;
+    
+    // Integrity interaction state
+    let integrityActive = false;
+    let integrityWordIndex = 0;
+    let lastMouseX = 0;
+    let integrityMoveAccum = 0;
+    const integrityKerningMin = -0.5; // em
+    const integrityKerningMax = 0.12; // em (cap to avoid over-expansion)
 
-    // Intro
-    setTimeout(()=>{
-        introOverlay.style.display='none';
-        mainContent.style.opacity='1';
-        isIntroDone=true;
+    /* INTRO */
+    setTimeout(() => {
+        introOverlay.style.display = 'none';
+        mainContent.style.opacity = '1';
+        isIntroDone = true;
+        
         impactBlock.classList.add('hidden');
         purposeParent.classList.add('hidden');
+        
         shortcutLink.classList.remove('hidden-shortcut');
         shortcutLink.style.opacity = 1;
         quoteMark.classList.add("blink-active","hover-enabled");
-    },3500);
+    }, 3500);
 
-    // Quote click
-    quoteMark.addEventListener('click',()=>{
-        if(!isIntroDone) return;
-        if(!firstClickUsed){
-            firstClickUsed=true;
+    /* CLICK LOGIC */
+    quoteMark.addEventListener('click', () => {
+        if (!isIntroDone) return;
+        if (!firstClickUsed) {
+            firstClickUsed = true;
             quoteMark.classList.remove("blink-active","hover-enabled");
-            quoteMark.style.pointerEvents="none";
-            typeWriter(quoteIntention,TEXT_INTENTION_JS,()=>{
-                isTypingDone=true;
+            quoteMark.style.pointerEvents = "none";
+            typeWriter(quoteIntention, TEXT_INTENTION_JS, () => {
+                isTypingDone = true;
                 quoteMark.classList.add("blink-active","hover-enabled");
-                quoteMark.style.pointerEvents="auto";
-                readyForClarity=true;
+                quoteMark.style.pointerEvents = "auto";
+                readyForClarity = true;
             });
             return;
         }
-        if(isTypingDone && readyForClarity){
-            readyForClarity=false;
+        if (isTypingDone && readyForClarity) {
+            readyForClarity = false;
             quoteMark.classList.remove("blink-active","hover-enabled");
             quoteMark.classList.add("clicked");
             clarityParent.classList.remove('hidden');
-            initCanvas(ctx,clarityParent,scrubCanvas);
+            initCanvas(ctx, clarityParent, scrubCanvas);
             scrubCanvas.classList.add('drag-prompt-active');
         }
     });
 
+    /* TYPEWRITER */
     function typeWriter(element,text,callback){
         element.innerHTML='';
         let i=0;
         const speed=50;
-        function type(){
-            if(i<text.length){
-                const char=text[i];
-                let content=element.innerHTML;
-                if(content.endsWith('</span>')){ content=content.substring(0, content.lastIndexOf('<span class="typing-cursor">')); }
-                element.innerHTML=content+(char=='\n'?'<br>':char)+'<span class="typing-cursor"></span>';
+        function type() {
+            if (i < text.length) {
+                const char = text[i];
+                let content = element.innerHTML;
+                if (content.endsWith('</span>')) { content = content.substring(0, content.lastIndexOf('<span class="typing-cursor">')); }
+                element.innerHTML = content + (char === '\n' ? '<br>' : char) + '<span class="typing-cursor"></span>';
                 i++;
-                setTimeout(type,speed);
+                setTimeout(type, speed);
             } else {
-                let content=element.innerHTML;
-                if(content.endsWith('</span>')){ content=content.substring(0, content.lastIndexOf('<span class="typing-cursor">')); element.innerHTML=content; }
-                if(callback) callback();
+                let content = element.innerHTML;
+                if (content.endsWith('</span>')) { content = content.substring(0, content.lastIndexOf('<span class="typing-cursor">')); element.innerHTML = content; }
+                if (callback) callback();
             }
         }
         type();
     }
 
+    /* CANVAS CORE */
     function initCanvas(ctx,parent,canvas){
         const rect=parent.getBoundingClientRect();
         canvas.width=rect.width; canvas.height=rect.height;
@@ -241,47 +420,352 @@ const TEXT_INTENTION_JS = textToType;
         if(transparentCount/totalPixels>=0.9) callback();
     }
 
-    // Drag
-    function startDrag1(e){ if(!isTypingDone||readyForClarity) return; isDragging1=true; e.preventDefault(); drawScrub(ctx,e,scrubCanvas); }
-    function moveDrag1(e){ if(!isDragging1) return; e.preventDefault(); drawScrub(ctx,e,scrubCanvas); }
-    function stopDrag1(){ if(isDragging1){ isDragging1=false; checkIfCleared(ctx,scrubCanvas,()=>{ if(!isSecondStageReady){ isSecondStageReady=true; initCanvas2(); } }); } }
+    /* Drag Logic */
+    function startDrag1(e){if(!isTypingDone || readyForClarity) return; isDragging1=true; e.preventDefault(); drawScrub(ctx,e,scrubCanvas);}
+    function moveDrag1(e){if(!isDragging1) return; e.preventDefault(); drawScrub(ctx,e,scrubCanvas);}
+    function stopDrag1(){ if(isDragging1){isDragging1=false; checkIfCleared(ctx,scrubCanvas,()=>{ if(!isSecondStageReady){isSecondStageReady=true; initCanvas2();} });}}
+    function initCanvas2(){ purposeParent.style.display = 'block'; initCanvas(ctx2,purposeParent,scrubCanvas2); scrubCanvas2.classList.add('drag-prompt-active');}
+    function startDrag2(e){if(!isSecondStageReady) return; isDragging2=true; e.preventDefault(); drawScrub(ctx2,e,scrubCanvas2);}
+    function moveDrag2(e){if(!isDragging2) return; e.preventDefault(); drawScrub(ctx2,e,scrubCanvas2);}
+    function stopDrag2(){ if(isDragging2){isDragging2=false; checkIfCleared(ctx2,scrubCanvas2,()=>{ document.getElementById('block-purpose-parent'); document.getElementById('block-purpose-clean').style.opacity='1'; scrubCanvas2.style.display='none'; activateScrollPrompt(); });}}
 
-    function initCanvas2(){ purposeParent.style.display='block'; initCanvas(ctx2,purposeParent,scrubCanvas2); scrubCanvas2.classList.add('drag-prompt-active'); }
-    function startDrag2(e){ if(!isSecondStageReady) return; isDragging2=true; e.preventDefault(); drawScrub(ctx2,e,scrubCanvas2); }
-    function moveDrag2(e){ if(!isDragging2) return; e.preventDefault(); drawScrub(ctx2,e,scrubCanvas2); }
-    function stopDrag2(){ if(isDragging2){ isDragging2=false; checkIfCleared(ctx2,scrubCanvas2,()=>{ document.getElementById('block-purpose-clean').style.opacity='1'; scrubCanvas2.style.display='none'; activateScrollPrompt(); }); } }
 
-    // Scroll & Impact
-    function activateScrollPrompt(){
-        isScrollPromptActive=true;
+    /* --- SCROLL & IMPACT LOGIC --- */
+    function activateScrollPrompt() {
+        isScrollPromptActive = true;
+        const crossGuide = document.getElementById('cross-guide');
         crossGuide.classList.add('scroll-prompt-active');
-        impactBlock.classList.remove('hidden'); impactBlock.style.opacity=1;
-        window.addEventListener('scroll', handleScrollForImpact);
+
+        impactBlock.classList.remove('hidden');
+        impactBlock.style.opacity = 1;
+        
+        lastScrollY = window.scrollY;
+        window.addEventListener('wheel', handleScrollForImpact);
+    }
+    
+    function revealOverNoise() {
+        overWord.style.opacity = 1;
+        
+        setTimeout(() => { 
+            noiseWord.style.opacity = 1;
+            // over noise 완료 후 observe 텍스트 활성화
+            setTimeout(() => {
+                observeContainer.classList.remove('hidden');
+                observeActive = true;
+            }, 300);
+        }, 150); 
     }
 
-    function revealImpactLetters(index){
-        if(index>=impactChars.length){ setTimeout(revealOverNoise,300); return; }
-        const char=impactChars[index];
-        char.style.opacity=1;
-        setTimeout(()=>{ revealImpactLetters(index+1); },150);
+    function handleScrollForImpact() {
+        if (!isScrollPromptActive) return;
+
+            if (revealedImpactCount < impactChars.length) {
+                impactChars[revealedImpactCount].style.opacity = 1;
+                
+                revealedImpactCount++;
+           
+                
+                if (revealedImpactCount === impactChars.length) {
+                    setTimeout(revealOverNoise, 300);
+                }
+                
+            } else {
+                isScrollPromptActive = false;
+                window.removeEventListener('wheel', handleScrollForImpact);
+                crossGuide.classList.remove('scroll-prompt-active');
+            }
+      
     }
 
-    function revealOverNoise(){ overWord.style.opacity=1; noiseWord.style.opacity=1; }
 
-    function handleScrollForImpact(){
-        if(isScrollPromptActive && window.scrollY>0){
-            isScrollPromptActive=false;
-            window.removeEventListener('scroll',handleScrollForImpact);
-            crossGuide.classList.remove('scroll-prompt-active');
-            revealImpactLetters(0);
-        }
-    }
-
-    // Event Listeners
     scrubCanvas.addEventListener('mousedown',startDrag1);
     scrubCanvas.addEventListener('mousemove',moveDrag1);
     scrubCanvas2.addEventListener('mousedown',startDrag2);
     scrubCanvas2.addEventListener('mousemove',moveDrag2);
     document.addEventListener('mouseup',()=>{ stopDrag1(); stopDrag2(); });
+
+    /* Observe Text Click Handler */
+    document.addEventListener('click', (e) => {
+        if (!observeActive || observeWordIndex >= observeWords.length) return;
+        if (e.target.closest('#quote-mark-start') || e.target.closest('#scrub-canvas') || e.target.closest('#scrub-canvas-2')) return;
+        
+        observeWords[observeWordIndex].classList.remove('hidden');
+        observeWordIndex++;
+        
+        if (observeWordIndex >= observeWords.length) {
+            observeActive = false;
+            // Show feedback & curiosity sections
+            document.getElementById('feedback-container').style.display = 'block';
+            document.getElementById('curiosity-container').style.display = 'block';
+        }
+    });
+
+    /* Feedback Bar Click Handler */
+    
+    const feedbackBar = document.getElementById('feedback-bar');
+
+    let feedbackRevealed = false;
+    feedbackBar.addEventListener('click', () => {
+        if (!feedbackRevealed) {
+            feedbackBar.style.transform = 'translateY(250%)';
+            feedbackRevealed = true;
+        }
+    });
+
+    /* Curiosity Bars Click Handler */
+    const curiosityBars = document.querySelectorAll('.curiosity-bar');
+    let curiosityRevealCount = 0;
+    
+    /* Animated Path & Text Reveal */
+    function startPathAnimation() {
+        const svg = document.getElementById('animated-path-svg');
+        const path = document.getElementById('animated-path');
+        const quoteContainer = document.getElementById('quote-on-path');
+        const words = document.querySelectorAll('.path-word');
+        
+        svg.style.display = 'block';
+        quoteContainer.style.display = 'block';
+        
+        // 화면 크기 기준으로 경로 설정
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        
+        // 순서: 1.하단 가로(좌->우) 2.우하대각(좌로상승) 3.대각(우로상승) 4.대각(좌로상승-텍스트) 5.상단 가로(좌->우)
+        const pathD = `M ${w*0.1} ${h*0.94} L ${w*0.9} ${h*0.95} L ${w*0.75} ${h*0.6} L ${w*0.85} ${h*0.5} L ${w*0.2} ${h*0.15} L ${w*0.98} ${h*0.15}`;
+        path.setAttribute('d', pathD);
+        
+        const pathLength = path.getTotalLength();
+        path.style.strokeDasharray = pathLength;
+        path.style.strokeDashoffset = pathLength;
+        
+        // 애니메이션 시작
+        const duration = 9000; // 4초
+        const startTime = Date.now();
+        
+        // ==========================================
+        // 텍스트 위치 계산 (대각선과 평행하게 + 자연스러운 스페이싱)
+        // ==========================================
+        const words_array = ['Good', 'design', 'is', 'never', 'an', 'accident;', 'it', 'is', 'a', 'consequence', 'of', 'attention.'];
+        const wordPositions = [];
+        
+        // 텍스트가 따라갈 대각선 선분의 시작점과 끝점
+        const textStartX = w * 0.2;
+        const textStartY = h * 0.15;
+        const textEndX = w * 0.85;
+        const textEndY = h * 0.5;
+
+        // 선분의 벡터 및 길이 계산
+        const dx = textEndX - textStartX;
+        const dy = textEndY - textStartY;
+        const segmentLength = Math.sqrt(dx * dx + dy * dy);
+
+        // 선분의 각도 계산 (평행 유지)
+        const angleRad = Math.atan2(dy, dx);
+        const angleDeg = angleRad * 180 / Math.PI; // 이 각도 유지!
+        const tangentX = dx / segmentLength;
+        const tangentY = dy / segmentLength;
+
+        // 선과 텍스트 사이의 간격 (수직 오프셋)
+        const offsetDistance = 35; 
+        const perpX = dy / segmentLength;
+        const perpY = -dx / segmentLength;
+        
+        const finalOffsetX = perpX * offsetDistance;
+        const finalOffsetY = perpY * offsetDistance;
+
+        // 텍스트 너비 측정을 위한 임시 캔버스 (실제 렌더링 폰트 기반)
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+        const sampleFont = window.getComputedStyle(words[0]).font;
+        measureCtx.font = sampleFont || '19px Arial, sans-serif';
+
+        let currentLength = 0; // 시작점부터의 거리
+        const spaceWidth = measureCtx.measureText(' ').width + 4;  // 단어 사이 간격 (px)
+
+        const totalWords = 12;
+
+        for (let i = 0; i < totalWords; i++) {
+            // 현재 단어의 너비 측정
+            const wordWidth = measureCtx.measureText(words_array[i]).width;
+            
+            // 현재 단어의 중심 위치 계산 (선분 상의 거리)
+            let wordCenterLength;
+            if (i === 0) {
+                wordCenterLength = wordWidth / 2;
+            } else {
+                wordCenterLength = currentLength + spaceWidth + wordWidth / 2;
+            }
+            
+            // 다음 단어를 위해 현재 길이 업데이트
+            currentLength = wordCenterLength + wordWidth / 2;
+
+            // 선분 상의 비율(t) 계산
+            const t = wordCenterLength / segmentLength;
+
+            // 위치 계산 (단어 중심을 선분 위에 두고, 단어 폭의 절반만큼 접선 방향으로 되돌림)
+            const baseX = textStartX + dx * t;
+            const baseY = textStartY + dy * t;
+            const centerX = baseX + finalOffsetX;
+            const centerY = baseY + finalOffsetY;
+            const posX = centerX - tangentX * (wordWidth / 2);
+            const posY = centerY - tangentY * (wordWidth / 2);
+            
+            wordPositions.push({
+                x: posX,
+                y: posY,
+                word: i, 
+                displayIndex: i,
+                angle: angleDeg // 평행 각도 유지
+            });
+        }
+        
+        function animate() {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            // 선 그리기
+            const currentOffset = pathLength * (1 - progress);
+            path.style.strokeDashoffset = currentOffset;
+            
+            // 전체 경로를 5개 세그먼트로 나눔
+            const segment4Start = 0.5;  // 네 번째 세그먼트(좌로 상승 대각선) 시작
+            const segment4End = 0.75;   // 네 번째 세그먼트 끝
+            
+            // 네 번째 대각선이 그려질 때 단어 표시 (역순)
+            if (progress >= segment4Start && progress <= 1.0) {
+                wordPositions.forEach((pos, index) => {
+                    // 네 번째 세그먼트 진행도 계산
+                    let normalizedProgress;
+                    if (progress < segment4End) {
+                        normalizedProgress = (progress - segment4Start) / (segment4End - segment4Start);
+                    } else {
+                        normalizedProgress = 1; // 세그먼트 끝나면 모두 표시
+                    }
+                    
+                    // 역순으로 단어가 나타남 (attention부터 Good까지)
+                    const reverseIndex = totalWords - 1 - index;
+                    const wordProgress = reverseIndex / wordPositions.length;
+                    
+                    if (normalizedProgress >= wordProgress) {
+                        words[pos.word].style.opacity = '1';
+                        words[pos.word].style.left = pos.x + 'px';
+                        words[pos.word].style.top = pos.y + 'px';
+                        words[pos.word].style.transform = `rotate(${pos.angle}deg)`;
+                        words[pos.word].style.transformOrigin = 'left center';
+                    }
+                });
+            }
+            
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                // Path animation complete, activate integrity section
+                setTimeout(() => {
+                    activateIntegritySection();
+                }, 500);
+            }
+        }
+        
+        animate();
+    }
+    
+    /* Integrity Section Logic */
+    function activateIntegritySection() {
+        integrityContainer.classList.remove('hidden');
+        integrityContainer.style.opacity = '1';
+        integrityActive = true;
+        lastMouseX = 0;
+        integrityMoveAccum = 0;
+        integrityTarget.style.letterSpacing = `${integrityKerningMin}em`;
+        
+        // Add mouse/touch listeners
+        document.addEventListener('mousemove', handleIntegrityMove);
+        document.addEventListener('touchmove', handleIntegrityTouchMove, { passive: false });
+    }
+    
+    function handleIntegrityMove(e) {
+        if (!integrityActive) return;
+        
+        const currentX = e.clientX;
+        if (lastMouseX === 0) {
+            lastMouseX = currentX;
+            return;
+        }
+
+        const deltaX = Math.abs(currentX - lastMouseX);
+        lastMouseX = currentX;
+
+        // accumulate movement and update kerning (capped)
+        integrityMoveAccum += deltaX;
+        const kerningProgress = Math.min(1, integrityMoveAccum / 600); // adjust denominator for sensitivity
+        const newKerning = integrityKerningMin + (integrityKerningMax - integrityKerningMin) * kerningProgress;
+        integrityTarget.style.letterSpacing = `${newKerning}em`;
+
+        // reveal words when movement passes a step
+        if (deltaX >= 60) {
+            revealNextIntegrityWord();
+        }
+    }
+    
+    function handleIntegrityTouchMove(e) {
+        if (!integrityActive) return;
+        e.preventDefault();
+        
+        const touch = e.touches[0];
+        const currentX = touch.clientX;
+        if (lastMouseX === 0) {
+            lastMouseX = currentX;
+            return;
+        }
+        
+        const deltaX = Math.abs(currentX - lastMouseX);
+        lastMouseX = currentX;
+
+        integrityMoveAccum += deltaX;
+        const kerningProgress = Math.min(1, integrityMoveAccum / 600);
+        const newKerning = integrityKerningMin + (integrityKerningMax - integrityKerningMin) * kerningProgress;
+        integrityTarget.style.letterSpacing = `${newKerning}em`;
+        
+        if (deltaX >= 50) {
+            revealNextIntegrityWord();
+        }
+    }
+    
+    function revealNextIntegrityWord() {
+        // Show integrity word first if not shown
+        if (integrityWordIndex === 0 && integrityTarget.style.opacity === '0') {
+            integrityTarget.style.opacity = '1';
+            return;
+        }
+        
+        // Reveal next word
+        if (integrityWordIndex < integrityWords.length) {
+            integrityWords[integrityWordIndex].style.opacity = '1';
+            integrityWordIndex++;
+        } else if (quoteMarkEnd.style.opacity === '0') {
+            // Show closing quote mark
+            quoteMarkEnd.style.opacity = '1';
+            integrityActive = false;
+            document.removeEventListener('mousemove', handleIntegrityMove);
+            document.removeEventListener('touchmove', handleIntegrityTouchMove);
+        }
+    }
+    
+    curiosityBars.forEach((bar, index) => {
+        bar.addEventListener('click', () => {
+            if (curiosityRevealCount === index) {
+                bar.style.transform = 'translateY(300%)';
+                curiosityRevealCount++;
+                
+                // 모든 curiosity bars가 완료되면 path 애니메이션 시작
+                if (curiosityRevealCount === curiosityBars.length) {
+                    setTimeout(() => {
+                        startPathAnimation();
+                    }, 600); // 마지막 bar 애니메이션 후
+                }
+            }
+        });
+    });
+
 })();
 </script>
